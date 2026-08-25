@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/utools-api-types/resource/utools.schema.json",
+  "name": "default-browser-switch",
+  "pluginName": "默认浏览器切换",
+  "description": "发现并快速切换系统默认浏览器",
+  "version": "1.0.0",
+  "author": "vantiszhang",
+  "main": "index.html",
+  "logo": "logo.png",
+  "preload": "preload.js",
+  "pluginSetting": {
+    "height": 520
+  },
+  "features": [
+    {
+      "code": "default-browser-switch",
+      "explain": "输入浏览器简称，或留空选择已安装浏览器",
+      "mainPush": true,
+      "cmds": [
+        "dbs",
+        "llq",
+        "sdb",
+        "默认浏览器",
+        {
+          "type": "regex",
+          "label": "切换默认浏览器",
+          "match": "/^(?:dbs|llq|sdb)(?:\\s+.*)?$/i",
+          "minLength": 3,
+          "maxLength": 100
+        }
+      ]
+    }
+  ]
+}

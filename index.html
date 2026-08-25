@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>默认浏览器切换</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = window.utools.isDarkColors() ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="toolbar">
+        <div class="heading">
+          <h1>默认浏览器</h1>
+          <span id="browser-count" class="browser-count"></span>
+        </div>
+        <button id="refresh" class="icon-button" type="button" title="重新扫描" aria-label="重新扫描浏览器">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66M20 5v6h-6" />
+          </svg>
+        </button>
+      </header>
+
+      <label class="search-box" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索浏览器" />
+      </label>
+
+      <section id="status" class="status" aria-live="polite">正在读取系统浏览器...</section>
+      <section class="list-panel" aria-label="已安装浏览器">
+        <div id="browser-list" class="browser-list"></div>
+      </section>
+
+      <footer class="footer-tip">
+        在 uTools 主搜索框输入 <kbd>dbs chrome</kbd>、<kbd>llq chrome</kbd> 或 <kbd>sdb chrome</kbd> 可直接切换
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

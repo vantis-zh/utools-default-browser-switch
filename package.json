@@ -1,0 +1,14 @@
+{
+  "name": "utools-default-browser-switch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "uTools 默认浏览器切换插件",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check browser-service.js && node --check preload.js && node --check app.js"
+  },
+  "devDependencies": {
+    "utools-api-types": "^7.5.1"
+  }
+}
